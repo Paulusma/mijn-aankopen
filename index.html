@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b55">
+  <meta name="description" content="Privé aankoop- en bonnenadministratie">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Mijn Aankopen</title>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="brand-icon">€</div><div><h1>Mijn Aankopen</h1><p>Bonnen & prijsontwikkeling</p></div></div>
+  <button id="installBtn" class="button secondary hidden">Installeren</button>
+</header>
+<nav class="tabs" aria-label="Hoofdnavigatie">
+  <button class="tab active" data-tab="scan">Bon toevoegen</button>
+  <button class="tab" data-tab="history">Aankopen</button>
+  <button class="tab" data-tab="ask">Vraag het</button>
+  <button class="tab" data-tab="backup">Back-up</button>
+</nav>
+<main>
+<section id="scan" class="panel active">
+  <div class="intro"><h2>Bon fotograferen</h2><p>Maak een foto of kies een bestaande afbeelding. Controleer de herkende gegevens voordat u opslaat.</p></div>
+  <div class="camera-actions">
+    <label class="button primary camera-label">📷 Fotografeer bon<input id="receiptCamera" type="file" accept="image/*" capture="environment"></label>
+    <label class="button secondary">Afbeelding kiezen<input id="receiptFile" type="file" accept="image/*"></label>
+  </div>
+  <div id="imageWrap" class="image-wrap hidden"><img id="receiptPreview" alt="Foto van de kassabon"><button id="clearImage" class="button tiny secondary">Verwijder foto</button></div>
+  <div class="card">
+    <div class="section-head"><h3>Bongegevens</h3><span id="ocrStatus" class="status">Nog geen bon geladen</span></div>
+    <div class="grid two">
+      <label>Winkel<input id="shop" placeholder="Bijv. Albert Heijn"></label>
+      <label>Locatie<input id="location" placeholder="Plaats of filiaal"></label>
+      <label>Datum<input id="date" type="date"></label>
+      <label>Tijd<input id="time" type="time"></label>
+      <label>Totaal (€)<input id="total" type="number" step="0.01" min="0" placeholder="0,00"></label>
+    </div>
+    <div class="actions-row"><button id="runOcr" class="button secondary" disabled>Tekst herkennen (OCR)</button><span class="muted small">OCR gebruikt Tesseract.js via internet bij eerste gebruik.</span></div>
+    <label class="full">Herkenning / ruwe bontekst<textarea id="rawText" rows="5" placeholder="De herkende tekst verschijnt hier. U kunt deze ook zelf invoeren."></textarea></label>
+  </div>
+  <div class="card">
+    <div class="section-head"><h3>Productregels</h3><button id="addItem" class="button tiny secondary">+ Regel</button></div>
+    <p class="muted small">OCR-herkenning is een voorstel. Controleer productnamen, aantallen en bedragen.</p>
+    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Aantal</th><th>Prijs (€)</th><th></th></tr></thead><tbody id="itemsBody"><tr class="empty"><td colspan="4">Nog geen producten. Voer OCR uit of voeg een regel toe.</td></tr></tbody></table></div>
+    <div class="actions-row spread"><span id="lineSum" class="muted">Regeltotaal: € 0,00</span><button id="saveReceipt" class="button primary">Bon opslaan</button></div>
+  </div>
+  <p class="notice">Privacy: gegevens en foto's worden standaard lokaal in deze browser op dit toestel opgeslagen. Wis browsergegevens niet zonder eerst een back-up te maken.</p>
+</section>
+
+<section id="history" class="panel">
+  <div class="intro"><h2>Aankopen</h2><p>Doorzoek uw opgeslagen bonnen en individuele productregels.</p></div>
+  <div class="card">
+    <input id="historySearch" class="search" placeholder="Zoek product, winkel of plaats…">
+    <div id="historyList" class="history-list"><p class="muted">Nog geen aankopen opgeslagen.</p></div>
+  </div>
+</section>
+
+<section id="ask" class="panel">
+  <div class="intro"><h2>Vraag het aan uw aankoopgegevens</h2><p>Stel vragen in gewone taal. De assistent berekent antwoorden op basis van de lokaal opgeslagen gegevens.</p></div>
+  <div class="card">
+    <div class="examples">
+      <button class="chip">Wat heb ik gekocht?</button><button class="chip">Wat gaf ik uit bij Lidl?</button>
+      <button class="chip">Wat kostte melk gemiddeld?</button><button class="chip">Welke winkel was goedkoper voor koffie?</button>
+    </div>
+    <label>Uw vraag<textarea id="question" rows="3" placeholder="Bijvoorbeeld: Wat heb ik in november bij Jumbo uitgegeven?"></textarea></label>
+    <button id="askBtn" class="button primary">Beantwoord vraag</button>
+    <div id="answer" class="answer" aria-live="polite"><p class="muted">Uw antwoorden verschijnen hier.</p></div>
+  </div>
+  <p class="notice">Deze eerste versie gebruikt een lokale vraagassistent met vaste analysemethoden, geen generatief taalmodel. Er worden geen gegevens naar een AI-dienst verstuurd. De vraagmogelijkheden kunnen later worden uitgebreid.</p>
+</section>
+
+<section id="backup" class="panel">
+  <div class="intro"><h2>Back-up en gegevens</h2><p>Bewaar regelmatig een kopie. De export bevat bonnen, productregels en foto's.</p></div>
+  <div class="card stack">
+    <button id="exportBtn" class="button primary">Exporteer volledige back-up (JSON)</button>
+    <label class="button secondary file-button">Importeer back-up<input id="importFile" type="file" accept="application/json"></label>
+    <button id="csvBtn" class="button secondary">Exporteer productregels (CSV)</button>
+    <div class="divider"></div>
+    <div class="stats" id="stats">0 bonnen · 0 productregels</div>
+    <p class="muted small">De back-up wordt lokaal gegenereerd. Bewaar deze bijvoorbeeld in Google Drive of op een computer. Foto's kunnen de back-up groot maken.</p>
+    <button id="deleteAll" class="button danger">Alle lokale gegevens verwijderen</button>
+  </div>
+</section>
+</main>
+<footer>Mijn Aankopen · lokale opslag op dit apparaat</footer>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

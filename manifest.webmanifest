@@ -1,0 +1,19 @@
+{
+  "name": "Mijn Aankopen",
+  "short_name": "Aankopen",
+  "description": "Privé aankoop- en bonnenadministratie",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#176b55",
+  "lang": "nl",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
